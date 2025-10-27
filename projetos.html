@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossos Projetos - ONG Connect Recife</title>
+    <style>
+        /* Reset e configurações básicas */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --success: #2ecc71;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+        
+        .nav-links li a:hover, .nav-links li a.active {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--secondary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Seções */
+        section {
+            padding: 4rem 0;
+        }
+        
+        section:nth-child(even) {
+            background-color: var(--light);
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+        
+        /* Projetos */
+        .projeto-card {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .projeto-imagem {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .projeto-imagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .projeto-conteudo {
+            flex: 2;
+            min-width: 300px;
+            padding: 2rem;
+        }
+        
+        .projeto-conteudo h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .projeto-conteudo p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .projeto-info {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .projeto-info li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .projeto-info li strong {
+            margin-right: 0.5rem;
+        }
+        
+        /* Botões */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Doações */
+        .doacao-opcoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .doacao-card {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .doacao-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .doacao-card ul {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .doacao-card ul li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .doacao-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        /* Transparência */
+        .transparencia {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .transparencia h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .transparencia-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .transparencia-item {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .percent {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Modal de Doação */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+        
+        .modal h2 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .valor-opcoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .valor-btn {
+            flex: 1;
+            min-width: 80px;
+            padding: 0.8rem;
+            background-color: var(--light);
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .valor-btn:hover, .valor-btn.active {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.show {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+            }
+            
+            .nav-links li a {
+                display: block;
+                padding: 0.8rem 0;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .projeto-card {
+                flex-direction: column;
+            }
+            
+            .projeto-imagem {
+                min-height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">Connect<span>Recife</span></div>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="projetos.html" class="active">Projetos</a></li>
+                    <li><a href="cadastro.html">Cadastre-se</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Cabeçalho dos Projetos -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Nossos Projetos no Recife</h1>
+                <p>Conheça nossas iniciativas e descubra como você pode fazer a diferença</p>
+            </div>
+        </section>
+
+        <!-- Projetos de Voluntariado -->
+        <section class="projetos">
+            <div class="container">
+                <h2>📚 Projetos de Educação</h2>
+                
+                <div class="projeto-card">
+                    <div class="projeto-imagem">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Aula para crianças na comunidade" loading="lazy">
+                    </div>
+                    <div class="projeto-conteudo">
+                        <h3>Educação no Coque</h3>
+                        <p>Reforço escolar e alfabetização para crianças e adolescentes da comunidade do Coque. Nossa equipe de voluntários oferece apoio educacional personalizado, ajudando a melhorar o desempenho escolar e abrindo portas para um futuro melhor.</p>
+                        <ul class="projeto-info">
+                            <li>📍 <strong>Local:</strong> Comunidade do Coque</li>
+                            <li>📅 <strong>Quando:</strong> Terças e Quintas, 14h-17h</li>
+                            <li>👥 <strong>Vagas:</strong> 15 voluntários</li>
+                            <li>🎯 <strong>Impacto:</strong> 200 crianças atendidas</li>
+                        </ul>
+                        <a href="cadastro.html?tipo=voluntario" class="btn btn-primary">Quero Ser Voluntário</a>
+                    </div>
+                </div>
+
+                <h2>🍲 Projetos de Alimentação</h2>
+                
+                <div class="projeto-card">
+                    <div class="projeto-imagem">
+                        <img src="https://images.unsplash.com/photo-1559305289-0f7fbd6d9e49?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Distribuição de alimentos" loading="lazy">
+                    </div>
+                    <div class="projeto-conteudo">
+                        <h3>Marmitas da Solidariedade</h3>
+                        <p>Preparação e distribuição de refeições nutritivas para pessoas em situação de vulnerabilidade. Além de alimentar o corpo, buscamos alimentar a alma com palavras de esperança e acolhimento.</p>
+                        <ul class="projeto-info">
+                            <li>📍 <strong>Local:</strong> Praça do Arsenal - Recife Antigo</li>
+                            <li>📅 <strong>Quando:</strong> Segundas, Quartas, Sextas - 18h-20h</li>
+                            <li>👥 <strong>Vagas:</strong> 10 voluntários por turno</li>
+                            <li>🎯 <strong>Impacto:</strong> 500 refeições/semana</li>
+                        </ul>
+                        <a href="cadastro.html?tipo=voluntario" class="btn btn-primary">Quero Ser Voluntário</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doações -->
+        <section class="doacoes">
+            <div class="container">
+                <h2>💝 Faça uma Doação</h2>
+                <p>Sua contribuição financeira mantém nossos projetos ativos e amplia nosso alcance</p>
+                
+                <div class="doacao-opcoes">
+                    <div class="doacao-card">
+                        <h3>Doação Única</h3>
+                        <ul>
+                            <li>R$ 50 → Alimenta 1 criança por 1 semana</li>
+                            <li>R$ 100 → Material escolar para 2 crianças</li>
+                            <li>R$ 200 → Custeia 1 dia de projeto</li>
+                        </ul>
+                        <button class="btn btn-secondary" onclick="abrirModal('unica')">Doar Agora</button>
+                    </div>
+                    
+                    <div class="doacao-card">
+                        <h3>Doação Mensal</h3>
+                        <ul>
+                            <li>R$ 30/mês → Doador Bronze</li>
+                            <li>R$ 60/mês → Doador Prata</li>
+                            <li>R$ 120/mês → Doador Ouro</li>
+                        </ul>
+                        <button class="btn btn-secondary" onclick="abrirModal('mensal')">Doar Mensalmente</button>
+                    </div>
+                </div>
+
+                <div class="transparencia">
+                    <h3>📊 Transparência Total</h3>
+                    <div class="transparencia-info">
+                        <div class="transparencia-item">
+                            <span class="percent">60%</span>
+                            <span>Projetos Diretos</span>
+                        </div>
+                        <div class="transparencia-item">
+                            <span class="percent">20%</span>
+                            <span>Transporte</span>
+                        </div>
+                        <div class="transparencia-item">
+                            <span class="percent">15%</span>
+                            <span>Materiais</span>
+                        </div>
+                        <div class="transparencia-item">
+                            <span class="percent">5%</span>
+                            <span>Administrativo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Doação -->
+    <div id="modalDoacao" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fecharModal()">&times;</span>
+            <h2 id="modalTitulo">Fazer Doação</h2>
+            <form id="formDoacao">
+                <div class="form-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="tipoDoacao">Tipo de Doação</label>
+                    <select id="tipoDoacao" required>
+                        <option value="unica">Doação Única</option>
+                        <option value="mensal">Doação Mensal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Valor</label>
+                    <div class="valor-opcoes">
+                        <div class="valor-btn" data-valor="30">R$ 30</div>
+                        <div class="valor-btn" data-valor="50">R$ 50</div>
+                        <div class="valor-btn" data-valor="100">R$ 100</div>
+                        <div class="valor-btn" data-valor="200">R$ 200</div>
+                    </div>
+                    <input type="number" id="valorPersonalizado" placeholder="Outro valor" min="1">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Continuar para Pagamento</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ONG Connect Recife. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('show');
+        });
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-links li a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('.nav-links').classList.remove('show');
+            });
+        });
+        
+        // Modal de doação
+        let modal = document.getElementById('modalDoacao');
+        let tipoDoacaoAtual = 'unica';
+        
+        function abrirModal(tipo) {
+            tipoDoacaoAtual = tipo;
+            document.getElementById('tipoDoacao').value = tipo;
+            
+            if (tipo === 'unica') {
+                document.getElementById('modalTitulo').textContent = 'Doação Única';
+            } else {
+                document.getElementById('modalTitulo').textContent = 'Doação Mensal';
+            }
+            
+            modal.style.display = 'flex';
+        }
+        
+        function fecharModal() {
+            modal.style.display = 'none';
+        }
+        
+        // Selecionar valor de doação
+        document.querySelectorAll('.valor-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.valor-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById('valorPersonalizado').value = this.getAttribute('data-valor');
+            });
+        });
+        
+        // Enviar formulário de doação
+        document.getElementById('formDoacao').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const tipo = document.getElementById('tipoDoacao').value;
+            let valor = document.getElementById('valorPersonalizado').value;
+            
+            if (!valor) {
+                alert('Por favor, selecione ou informe um valor para doação.');
+                return;
+            }
+            
+            // Aqui normalmente integraríamos com um gateway de pagamento
+            alert(`Obrigado, ${nome}! Em um sistema real, você seria redirecionado para finalizar sua doação de R$ ${valor} (${tipo === 'unica' ? 'única' : 'mensal'}).`);
+            fecharModal();
+        });
+        
+        // Fechar modal ao clicar fora dele
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                fecharModal();
+            }
+        });
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</body>
+</html>

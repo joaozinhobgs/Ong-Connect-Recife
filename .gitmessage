@@ -1,0 +1,20 @@
+# <tipo>(<escopo>): <descrição>
+
+# <corpo>
+
+# <rodapé>
+
+# Tipos de commit:
+# 🎉 feat: Nova funcionalidade
+# 🐛 fix: Correção de bug
+# 📚 docs: Documentação
+# 🎨 style: Formatação, ponto e vírgula faltando, etc
+# ♻️ refactor: Refatoração de código
+# ⚡ perf: Melhorias de performance
+# ✅ test: Adição ou correção de testes
+# 🔧 chore: Atualização de ferramentas, configurações
+
+# Exemplo:
+# feat(auth): implementar login com redes sociais
+# fix(forms): corrigir validação de CPF
+# docs(readme): adicionar instruções de instalação

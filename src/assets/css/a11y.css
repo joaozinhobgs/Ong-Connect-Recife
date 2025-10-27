@@ -1,0 +1,175 @@
+/* ===== SISTEMA DE ACESSIBILIDADE WCAG 2.1 AA ===== */
+
+/* ===== ALTO CONTRASTE ===== */
+.high-contrast {
+  --color-primary-500: #000000;
+  --color-primary-600: #000000;
+  --color-secondary-500: #000000;
+  --color-accent-500: #000000;
+  --color-neutral-50: #ffffff;
+  --color-neutral-100: #ffffff;
+  --color-neutral-800: #000000;
+  --color-neutral-900: #000000;
+  
+  /* Garantir contraste mínimo 4.5:1 */
+  --text-color: #000000;
+  --bg-color: #ffffff;
+  --border-color: #000000;
+}
+
+.high-contrast body {
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+}
+
+.high-contrast .btn {
+  border: 2px solid var(--border-color) !important;
+}
+
+.high-contrast .card {
+  border: 2px solid var(--border-color) !important;
+  background: var(--bg-color) !important;
+}
+
+/* ===== MODO ESCURO ACESSÍVEL ===== */
+@media (prefers-color-scheme: dark) {
+  .dark-mode {
+    --color-primary-500: #4a90e2;
+    --color-primary-600: #357abd;
+    --color-secondary-500: #34c759;
+    --color-accent-500: #ff9500;
+    --color-neutral-50: #1c1c1e;
+    --color-neutral-100: #2c2c2e;
+    --color-neutral-200: #3a3a3c;
+    --color-neutral-800: #f2f2f7;
+    --color-neutral-900: #ffffff;
+  }
+}
+
+/* ===== FOCUS VISIBLE MELHORADO ===== */
+:focus-visible {
+  outline: 3px solid var(--color-accent-500) !important;
+  outline-offset: 2px !important;
+  border-radius: 2px !important;
+}
+
+/* Remover outline padrão para mouse */
+:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+/* ===== SKIP LINKS ===== */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--color-primary-500);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 10000;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* ===== NAVEGAÇÃO POR TECLADO ===== */
+.keyboard-nav .nav-link:focus,
+.keyboard-nav .btn:focus,
+.keyboard-nav [tabindex]:focus {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 3px var(--color-accent-500);
+}
+
+/* ===== SCREEN READER ONLY ===== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== STATES PARA LEITORES DE TELA ===== */
+[aria-live="polite"] {
+  position: relative;
+}
+
+[aria-busy="true"]::before {
+  content: "Carregando...";
+  position: absolute;
+  left: -10000px;
+}
+
+/* ===== FORMULÁRIOS ACESSÍVEIS ===== */
+.form-group:focus-within label {
+  color: var(--color-primary-500);
+  font-weight: var(--font-weight-bold);
+}
+
+input:invalid {
+  border-color: var(--color-error);
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23e74c3c"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+input:valid:not(:placeholder-shown) {
+  border-color: var(--color-success);
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2327ae60"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+/* ===== CONTRASTE VERIFICADO ===== */
+.contrast-warning {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+/* Razão de contraste mínima 4.5:1 garantida */
+.contrast-safe {
+  color: #000000 !important;
+  background-color: #ffffff !important;
+}
+
+.contrast-safe-inverse {
+  color: #ffffff !important;
+  background-color: #000000 !important;
+}
+
+/* ===== ANIMAÇÕES REDUZIDAS ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== ZOOM SEGURO ===== */
+@media (max-width: 480px) {
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+}
+
+/* ===== LINHAS DE TEXTO ESTÁVEIS ===== */
+p, li, span {
+  line-height: 1.5;
+  max-width: 70ch;
+}

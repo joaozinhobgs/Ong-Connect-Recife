@@ -1,0 +1,40 @@
+{
+  "name": "ong-connect-recife",
+  "version": "1.0.0",
+  "description": "Plataforma para conectar voluntários e doadores com ONGs no Recife",
+  "main": "index.html",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "build": "node scripts/build.js",
+    "optimize:images": "node scripts/optimize-images.js",
+    "minify:css": "node scripts/minify-css.js",
+    "minify:js": "node scripts/minify-js.js",
+    "validate:a11y": "node scripts/validate-a11y.js",
+    "test:contrast": "node scripts/test-contrast.js",
+    "deploy": "npm run build && npm run optimize:images && npm run validate:a11y",
+    "release": "npm version",
+    "postrelease": "git push --follow-tags"
+  },
+  "keywords": [
+    "ong",
+    "voluntariado",
+    "recife",
+    "acessibilidade",
+    "spa"
+  ],
+  "author": "ONG Connect Team",
+  "license": "MIT",
+  "devDependencies": {
+    "clean-css": "^5.3.2",
+    "html-minifier": "^4.0.0",
+    "imagemin": "^8.0.1",
+    "imagemin-mozjpeg": "^10.0.0",
+    "imagemin-pngquant": "^9.0.2",
+    "imagemin-webp": "^7.0.0",
+    "terser": "^5.16.1",
+    "csso": "^5.0.5"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
